@@ -95,7 +95,7 @@ jobs:
             ecr_repo_name: frontend
     steps:
       - name: Harden runner
-        uses: step-security/harden-runner@fa2e9d605c4eeb9fcad4c99c224cee0c6c7f3594 # v2
+        uses: step-security/harden-runner@f808768d1510423e83855289c910610ca9b43176 # v2
         with:
           egress-policy: audit
 
@@ -191,7 +191,7 @@ jobs:
       - name: Build and push image
         id: build_and_push
         if: steps.ecr_preflight.outputs.skip_publish != 'true'
-        uses: docker/build-push-action@d08e5c354a6adb9ed34480a06d141179aa583294 # v7.0.0
+        uses: docker/build-push-action@bcafcacb16a39f128d818304e6c9c0c18556b85f # v7.1.0
         with:
           context: ${{ matrix.context }}
           push: true
@@ -202,7 +202,7 @@ jobs:
 
       - name: Build local release image for SBOM generation
         if: steps.ecr_preflight.outputs.skip_publish != 'true'
-        uses: docker/build-push-action@d08e5c354a6adb9ed34480a06d141179aa583294 # v7.0.0
+        uses: docker/build-push-action@bcafcacb16a39f128d818304e6c9c0c18556b85f # v7.1.0
         with:
           context: ${{ matrix.context }}
           push: false
@@ -222,7 +222,7 @@ jobs:
 
       - name: Upload release SBOM
         if: steps.ecr_preflight.outputs.skip_publish != 'true'
-        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: release-sbom-${{ matrix.service_name }}-${{ inputs.registry_provider }}
           path: release-sbom-${{ matrix.service_name }}.spdx.json
@@ -244,7 +244,7 @@ jobs:
 
       - name: Install Cosign
         if: inputs.sign_images && steps.ecr_preflight.outputs.skip_publish != 'true'
-        uses: sigstore/cosign-installer@ba7bc0a3fef59531c69a25acd34668d6d3fe6f22 # v3.10.0
+        uses: sigstore/cosign-installer@cad07c2e89fa2edd6e2d7bab4c1aa38e53f76003 # v3.10.0
         with:
           cosign-release: v3.0.5
 
